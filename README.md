@@ -20,6 +20,7 @@ Open `index.html` in a browser. There is no build step, no server and no externa
 ## Steps
 | Tab | Agenda step | What it does |
 |---|---|---|
+| Origins (2022) | Foreword of the paper | The 2022 MIND outline: xenia and the owner–manager dichotomy, with six concepts and six other foundations, each tied to where it returns in Log4AI. Author's recollection, unverified. |
 | 1 Draft the schema | Draft the Log4AI schema | Live record builder and validator. Checks whether a schema change keeps old records readable (add only). |
 | 2 Map to standards | Map to existing standards | Crosswalk of Log4AI fields to OpenTelemetry GenAI and W3C PROV, with covered, partial and gap status. |
 | 3 Estimate P | Estimate P from real logs | Counts S1/S2/S3 transitions, 95% Wilson intervals, long-run time in S3 and recovery time, with and without correction. Accepts your own log. |

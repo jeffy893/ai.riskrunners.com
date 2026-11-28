@@ -40,6 +40,7 @@
 <div class="paperbar"><div class="wrap"><span><span class="ttl">The paper behind this model: <em>The Municipal Information New Deal (MIND)</em></span><span class="short">The paper behind this model</span></span><span class="pl"><a href="paper/2026-11-27_MIND_Log4AI_White-Paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a><a href="paper/2026-11-27_MIND_Log4AI_White-Paper.html" target="_blank" rel="noopener">HTML</a></span></div></div>
 <nav class="tabs" id="tabs"><div class="wrap">
   <button data-tab="t0" class="on">Overview</button>
+  <button data-tab="t7">Origins (2022)</button>
   <button data-tab="t1">1 · Draft the schema</button>
   <button data-tab="t2">2 · Map to standards</button>
   <button data-tab="t3">3 · Estimate P</button>
@@ -55,6 +56,7 @@
   <div class="flow"><span>AI does something harmful</span><i>→</i><span>Was it in a bad state?</span><i>→</i><span>What corrected it, if anything?</span><i>→</i><span>Who held which duty?</span></div>
   <p>Today those questions usually cannot be answered, because every AI vendor logs differently. <strong>Log4AI</strong> is a proposed common log format, like Log4j was for Java. With one, a bad outcome can be traced to a model state, a policy and a human decision. It also makes a measurement that no single party controls, which is the condition for trading a responsibility index.</p>
   <div class="eqbox">R(t) = ∫ I dτ ÷ ( ∫ N dτ + λ ) &nbsp;&nbsp;·&nbsp;&nbsp; I = intention (duties held without damages) &nbsp;·&nbsp; N = negligence (breaches that caused damages)</div>
+  <p><a href="#" data-go="t7"><strong>Where this came from: the 2022 MIND outline →</strong></a> The owner–manager dichotomy and the other behavioral-economics concepts behind the proposal.</p>
   <h2>What this does</h2>
   <p>Each tab implements one step of the research agenda (§12 of the paper). Each opens with a plain-English line and ends with a "Reading this" note.</p>
   <div class="tscroll"><table class="plain">
@@ -68,6 +70,17 @@
   </table></div>
   <div class="callout warn"><b>Limits</b>Step 3 treats the state labels as given. Defining S1 to S3 for a real system is an open problem. Step 4 targets are placeholders. The step 2 mapping is the author's reading of public specifications, which are still changing. Nothing here is legal, actuarial, insurance or investment advice.</div>
   <p class="small">Files: <code>js/core.js</code> holds all of the math and runs in Node (<code>node test.js</code>). <code>js/ui.js</code> draws the charts. There are no external libraries.</p>
+</section>
+<!-- ORIGINS -->
+<section id="t7" class="tab">
+  <h2>Origins: the behavioral economics behind MIND (2022)</h2>
+  <p>MIND is older than Log4AI. In 2022 the author outlined a municipal information new deal as two circles: <strong>xenia</strong> (hospitality toward strangers) outside, and the <strong>owner–manager dichotomy</strong> inside. The concepts below are that outline. Select any of them to see the 2022 concern and where it returns in Log4AI.</p>
+  <div class="callout plain"><b>In plain English</b>The owner makes the rules but is never there. The manager enforces them and says "out of my hands." AI has the same shape: the vendor is the owner, the deployer is the manager, and you are the tenant. A shared log is how the owner finally sees what the manager did.</div>
+  <div id="o7svg"></div>
+  <div id="o7detail"></div>
+  <h3>Other foundations</h3>
+  <div id="o7found"></div>
+  <div class="callout warn"><b>Status</b>This is the author's recollection of 2022 ideas, written in 2026. Factual claims in it (employer practices, credit-score access, monetary policy) are the author's reports and are not verified here. The full account is in the foreword of the paper.</div>
 </section>
 <!-- 1 -->
 <section id="t1" class="tab">

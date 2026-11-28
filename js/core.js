@@ -266,5 +266,36 @@
     return { rows, verified: ver, unsourced: uns, open: n - ver - uns, n, ready: ver === n };
   };
 
+  /* ---------- Origins: the 2022 MIND outline (author's recollection, September 2026) ---------- */
+  C.ORIGINS = [
+    { id: 'reputation', ring: 'inner', name: 'Reputation-based income security',
+      concern: 'In an owner–manager economy, a person\'s income depends on a reputation record that other people keep.',
+      log4ai: 'R(t) is a reputation measure computed from evidence. The untested baseline λ stops a newcomer from being scored as either hopeless or perfect.', tab: 't4', go: 'Compute R(t)' },
+    { id: 'data', ring: 'inner', name: 'Credit-score (data) lobbying',
+      concern: 'A fast-food employer may use a few credit scores. A national-security employer may use all of the hundreds FICO offers, plus custom ones. The lobbying that matters is really for data access.',
+      log4ai: 'AI logs are the next data set that will be lobbied for. Access should depend on purpose, and content should be kept apart from trace metadata.', tab: 't1', go: 'Draft the schema' },
+    { id: 'rent', ring: 'inner', name: 'Rent does not imply equity',
+      concern: 'Renters build no equity, which affects pride of ownership, maintenance and family life.',
+      log4ai: 'People rent AI services and own nothing of the record of their own interactions. An extension to consider: a portable copy of one\'s own interaction log. The paper does not argue this.', tab: 't6', go: 'Verify vendors' },
+    { id: 'particle', ring: 'outer', name: 'Particleized social contract',
+      concern: 'Social contracts have been broken into small transactional pieces, mostly at retail counters run by managers.',
+      log4ai: 'Each chat session is such a particle. Trace identifiers rejoin the pieces across sessions, vendors and time.', tab: 't1', go: 'Draft the schema' },
+    { id: 'approach', ring: 'outer', name: 'Approachability',
+      concern: 'Whether a stranger can approach someone who is answerable.',
+      log4ai: 'The accountable (A) role in the RACI matrix and the human-in-the-loop fields. When an interaction goes wrong, there must be a person to approach.', tab: 't1', go: 'Draft the schema' },
+    { id: 'romantic', ring: 'outer', name: 'Romantic utility',
+      concern: 'Listed in the outline as part of the hospitality circle. The author did not develop it.',
+      log4ai: 'Not developed. A possible link is the influence-as-exposure argument in the November 23 white paper. Left open.', tab: null, go: '' }
+  ];
+  C.OWNER_MANAGER = { owner: 'Vendor (owner)', manager: 'Deployer (manager)', person: 'Person (tenant)' };
+  C.FOUNDATIONS = [
+    ['Work contracts and tribal knowledge', 'A cashier\'s contract writes down the smile and the service. A high-finance contract writes down pay and options and leaves the rest to learned tribal knowledge. Unwritten knowledge is what drains away when a generation retires.', 'A log writes it down. This is Paul Richards\'s warning.'],
+    ['Diligence and negligence', 'Res ipsa loquitur applies to negligence, which stands alone, but not to diligence, which takes many people. Ignorantia juris non excusat: ignorance of the law is no excuse.', 'R = I ÷ N: intention accumulates over a history, negligence attaches to a breach. Logs remove the excuse of not knowing.'],
+    ['Two kinds of justice', 'Aristotle, Politics: those with secure resources care about equal honors given equally. Those without care about unequal wealth being corrected.', 'A policy target for R should say which one it serves.'],
+    ['Diplomacy over allegiance', 'Allegiance is poorly founded in work relationships because it must rest on a value transaction. Diplomacy matters more.', 'A vendor-neutral standard is a diplomatic instrument.'],
+    ['Optionality and loyalty', 'Each is unreal without the other.', 'A common log format keeps the option to leave a vendor, which makes staying a real choice.'],
+    ['Shareholder to stakeholder', 'The author\'s unverified observation: the economy is shifting toward stakeholder priorities as credit is steered to productive lending. Invest in shareholder businesses, work for stakeholder ones.', 'Stakeholders can hold a business to account only if they can see its record.']
+  ];
+
   if (typeof module !== 'undefined' && module.exports) module.exports = C; else root.Core = C;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -96,9 +96,11 @@
   <h2>Abstract</h2>
   <p>Large language models already produce a great deal of intermediate text and metadata while they work. That material is stored in vendor-specific ways, if it is stored at all, so no one can reliably trace a harmful outcome back to the model state, the prompt, the policy and the human decisions that produced it. This paper proposes <strong>Log4AI</strong>: a vendor-neutral logging standard for AI systems, named after Log4j, the logging library that gave Java a common way to record and read events.</p>
   <p>The proposal is an addendum to the responsibility framework in <em>Put Options on Loyalty</em>. The responsibility index, R = I / N, needs observable intention and negligence. Log4AI supplies the evidence that makes both measurable. We also address who is accountable when an AI system contributes to harm. Making the vendor 100% responsible by default is the wrong rule. The better answer is to distribute accountability across a RACI matrix, using the logs to assign shares. Finally, we define <em>managerial influence</em>, the condition under which a parametric responsibility index can safely be traded.</p>
+  <p>A foreword records where MIND came from. In 2022 the author outlined a municipal information new deal built on two ideas, hospitality toward strangers (xenia) and the owner–manager dichotomy, and the foreword shows how those 2022 concepts map onto Log4AI.</p>
   <p>The paper honors Paul Richards, a veteran of product lifecycle management (PLM), who is passing on this signal on his birthday.</p>
 </section>
 <nav class="toc" aria-label="Contents">
+  <div><a href="#s0">Foreword: where MIND came from (2022)</a></div>
   <div><a href="#s1">1. The signal</a></div>
   <div><a href="#s2">2. The problem: no traceability</a></div>
   <div><a href="#s3">3. Where AI logs live today</a></div>
@@ -112,6 +114,35 @@
   <div><a href="#s11">11. MIND: the municipal case</a></div>
   <div><a href="#s12">12. Research agenda and notes</a></div>
 </nav>
+
+<h2 id="s0">Foreword: where MIND came from (2022)</h2>
+<p>The acronym is older than this paper. In 2022, after a sabbatical spent studying Latin legal concepts and visiting cities from Washington to Boston, the author wrote an outline titled <em>MIND</em>, for a municipal information new deal. It was a set of behavioral-economics concepts that the author did not yet know what to do with. This paper gives the first one a concrete use. What follows is the author's own account of that outline, as recalled in September 2026.</p>
+<h3>Two circles</h3>
+<p>The outline had an outer circle and an inner circle. The outer circle is <strong>xenia</strong>, the Greek and Roman art of hospitality toward strangers. The inner circle is the <strong>owner–manager dichotomy</strong>. The owner sets the rules but is absent from daily life. The manager applies them, and when someone objects, the manager says the rules are the owner's and the matter is out of his hands. The owner can only learn how the rules land through the manager. The author's 2022 thesis was that retail and workplace life has been organized this way, so that most people meet only managers, and that much of what is wrong with the social contract follows from it.</p>
+<table>
+  <tr><th style="width:24%">Concept in the 2022 outline</th><th style="width:34%">The concern</th><th>Where it returns in Log4AI</th></tr>
+  <tr><td><strong>Reputation-based income security</strong></td><td>In an owner–manager economy, a person's income depends on a reputation record that others keep.</td><td>R(t) is a reputation measure computed from evidence. The untested baseline λ keeps a newcomer from being scored as either hopeless or perfect (§6).</td></tr>
+  <tr><td><strong>Credit-score lobbying</strong></td><td>A fast-food employer may use a few credit scores. A national-security employer may use all of the hundreds of scores FICO offers, plus custom ones. The lobbying that matters is really for data access.</td><td>AI logs are the next data set that will be lobbied for. Access should depend on purpose, and content should be separated from trace metadata (§9).</td></tr>
+  <tr><td><strong>Rent does not imply equity</strong></td><td>Renters build no equity, which affects pride of ownership, maintenance and family life.</td><td>People rent AI services and own nothing of the record of their own interactions. An extension to consider: a portable copy of the log of one's own interactions. This is not argued in the body of the paper.</td></tr>
+  <tr><td><strong>Particleized social contract</strong></td><td>Social contracts have been broken into small transactional pieces, mostly at retail counters run by managers.</td><td>Each chat session is such a particle. Trace identifiers rejoin the pieces across sessions, vendors and time (§5).</td></tr>
+  <tr><td><strong>Approachability</strong></td><td>Whether a stranger can approach someone who is answerable.</td><td>The accountable (A) role in the RACI matrix and the human-in-the-loop fields (§8). When an interaction goes wrong, there must be a person to approach.</td></tr>
+  <tr><td><strong>Romantic utility</strong></td><td>Listed in the outline as part of the hospitality circle.</td><td>Not developed here. A possible link is the influence-as-exposure argument in the November 23 white paper. Left open.</td></tr>
+</table>
+<h3>Why this led to Log4AI</h3>
+<p>The AI industry has the owner–manager structure in pure form. The vendor is the owner: it sets the constraints and is absent from each conversation. The deployer is the manager: it applies the constraints and can say "those are the vendor's rules." The person harmed meets only the manager. Without a shared log, the owner learns nothing about how its rules landed except through the manager's account. A standard log is a direct feedback channel from the day-to-day back to the owner, and the three managerial-influence tests in §7 ask whether the manager can corrupt it.</p>
+<h3>Other foundations</h3>
+<ul>
+  <li><strong>Work contracts and tribal knowledge.</strong> A cashier's contract writes down the smile and the service. A high-finance contract writes down salary, options and assets, and leaves everything else to learned tribal knowledge. The author was told that some employers pay for psychological evaluations costing $100,000 to test whether a candidate can handle the lifestyle. Knowledge that is never written down is what drains away when a generation retires, which is Paul Richards's warning in §1. A log writes it down.</li>
+  <li><strong>Diligence and negligence.</strong> The author reads the Latin maxim <em>res ipsa loquitur</em>, the thing speaks for itself, as applying to negligence but not to diligence. Diligence does not stand alone because it takes many people to achieve. Negligence does stand alone because each person answers for a choice. This asymmetry is built into the responsibility index: intention accumulates over a history of duties, while negligence attaches to a specific breach. A related maxim, <em>ignorantia juris non excusat</em>, ignorance of the law is no excuse, is why logs matter: an operator cannot claim not to have known what a record would have shown.</li>
+  <li><strong>Two kinds of justice.</strong> Aristotle's <em>Politics</em> separates those whose resources are secure, who care that equal honors are given equally, from those whose resources are not, who care that unequal wealth is corrected. Both hold sincere convictions about injustice. A policy target for R (§6) should say which of the two it serves.</li>
+  <li><strong>Diplomacy over allegiance.</strong> From a veteran friend, the author learned that allegiance is poorly founded in a work relationship, because it has to rest on a value transaction. Diplomacy matters more. A vendor-neutral standard is a diplomatic instrument: it lets parties who owe each other no allegiance still trust a shared record.</li>
+  <li><strong>Optionality and loyalty.</strong> Each is unreal without the other, as <em>Put Options on Loyalty</em> argues. A log in a common format preserves the option to leave a vendor, which is what makes staying a real choice.</li>
+  <li><strong>Shareholder to stakeholder.</strong> The author's observation, not checked here, is that the economy is shifting from shareholder to stakeholder priorities as credit creation is steered toward productive lending, and that one invests in shareholder businesses but works for stakeholder ones. Stakeholders can hold a business to account only if they can see its record.</li>
+</ul>
+<div class="callout warn">
+  <b class="h">Status of this foreword</b>
+  This is the author's recollection of ideas from 2022, written in 2026. The factual statements in it (employer practices, credit-score access, monetary policy) are the author's reports and have not been verified for this paper.
+</div>
 
 <h2 id="s1"><span class="n">1</span>The signal</h2>
 <blockquote>Without a standard log for AI, there is no traceability on what it did, and no way back to the state where it went wrong. — Paul Richards, as articulated by the author, November 27, 2026</blockquote>
@@ -273,6 +304,7 @@
   <li>Richards, J. <em>The Last Will Be First and the First Will Be Last.</em> Perry Dime Publications white paper, November 23, 2026. Source for the influence-as-exposure argument and the liability hypothesis.</li>
   <li>Richards, P. Signal dictated to and recorded by the author, November 27, 2026, 18:52.</li>
   <li>Storage and security statements in §3, §4 and §9 reflect general data-engineering practice and public information about Log4j, OpenTelemetry, Apache Iceberg, Delta Lake and certificate transparency. They are not claims about any vendor's internal systems.</li>
+  <li>Richards, J. Dictated reflection, September 17, 2026, recalling the 2022 MIND outline. Source for the foreword.</li>
   <li>Wierzbicka, A. and colleagues, Natural Semantic Metalanguage, for the semantic primes referenced in §4.6.</li>
 </ol>
 <footer>

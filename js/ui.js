@@ -238,6 +238,43 @@
     }
     drawVendor();
   };
+  /* ======================= ORIGINS (2022 MIND outline) ======================= */
+  const OSEL = { id: 'owner' };
+  function drawOrigins() {
+    const items = C.ORIGINS, pos = {
+      reputation: [0, -62, 236], data: [0, -8, 236], rent: [0, 46, 236], particle: [0, -195, 236], approach: [-80, 198, 116], romantic: [80, 198, 116]
+    };
+    const lab = { reputation: 'Reputation-based income security', data: 'Credit-score (data) lobbying', rent: 'Rent ≠ equity', particle: 'Particleized social contract', approach: 'Approachability', romantic: 'Romantic utility' };
+    let g = '<circle r="262" fill="#eef5f5" stroke="#12264a" stroke-width="3"/><circle r="150" fill="#fff" stroke="#1d6f86" stroke-width="3"/>';
+    g += '<text y="-232" text-anchor="middle" font-size="12" font-weight="700" style="fill:#1d6f86" letter-spacing="2">XENIA · HOSPITALITY</text>';
+    g += `<g data-o="owner" style="cursor:pointer"><text y="-110" text-anchor="middle" font-size="12" font-weight="700" style="fill:${OSEL.id === 'owner' ? '#8a1c2b' : '#12264a'}" letter-spacing="1.5" text-decoration="underline">OWNER–MANAGER</text></g>`;
+    items.forEach(o => {
+      const [x, y, w] = pos[o.id], on = OSEL.id === o.id;
+      g += `<g data-o="${o.id}" style="cursor:pointer"><rect x="${x - w / 2}" y="${y - 17}" width="${w}" height="34" rx="17" fill="${on ? '#8a1c2b' : '#fff'}" stroke="${on ? '#8a1c2b' : '#1d6f86'}" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="${w < 160 ? 11.5 : 12.5}" font-weight="600" style="fill:${on ? '#fff' : '#12264a'}">${esc(lab[o.id])}</text></g>`;
+    });
+    $('o7svg').innerHTML = `<div class="chart"><svg viewBox="-280 -280 560 560" role="img" aria-label="Concentric circles: xenia outside, owner-manager dichotomy inside" style="max-width:560px;margin:0 auto">${g}</svg><div class="cap">The 2022 outline. Select the center label or any concept.</div></div>`;
+    $('o7svg').querySelectorAll('[data-o]').forEach(el => el.addEventListener('click', () => { OSEL.id = el.dataset.o; drawOrigins(); }));
+    let d;
+    if (OSEL.id === 'owner') {
+      d = `<h3>Owner–manager dichotomy</h3><p>The owner sets the rules and is absent from daily life. The manager applies them and, when challenged, says "those are the owner's rules, out of my hands." The owner learns how the rules land only through the manager.</p>
+        <div class="flow"><span>${C.OWNER_MANAGER.owner}</span><i>sets rules →</i><span>${C.OWNER_MANAGER.manager}</span><i>applies them →</i><span>${C.OWNER_MANAGER.person}</span></div>
+        <div class="two"><div class="callout warn"><b>Without a shared log</b>The owner hears about outcomes only from the manager. The person harmed meets only the manager, who points to the owner. Nobody can show what actually happened.</div>
+        <div class="callout ok"><b>With Log4AI</b>The log is a direct feedback channel from the day-to-day to the owner. The three managerial-influence tests ask whether the manager can corrupt it.</div></div>
+        <p><a href="#" data-go="t5">Open the influence tests →</a></p>`;
+    } else {
+      const o = items.find(x => x.id === OSEL.id);
+      d = `<h3>${esc(o.name)}</h3><p class="small">${o.ring === 'inner' ? 'Inner circle: owner–manager economy' : 'Outer circle: xenia'}</p><div class="two"><div class="callout"><b>The 2022 concern</b>${esc(o.concern)}</div><div class="callout ok"><b>Where it returns in Log4AI</b>${esc(o.log4ai)}</div></div>${o.tab ? `<p><a href="#" data-go="${o.tab}">Open: ${esc(o.go)} →</a></p>` : ''}`;
+    }
+    $('o7detail').innerHTML = d;
+    $('o7detail').querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.go); }));
+  }
+  renderers.t7 = function () {
+    drawOrigins();
+    if (!$('o7found').dataset.built) {
+      $('o7found').dataset.built = 1;
+      $('o7found').innerHTML = `<div class="tscroll"><table class="compact"><thead><tr><th>Foundation</th><th>What the author took from it</th><th>How it shapes this paper</th></tr></thead><tbody>${C.FOUNDATIONS.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+  };
   ['p3run', 'p3n', 'p3k', 'p3q', 'p3seed'].forEach(id => { const el = $(id); if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'input', debounce(() => renderers.t3(), 300)); });
   $('p3csv').addEventListener('input', debounce(() => renderers.t3(), 400));
   ['p4d', 'p4r', 'p4l', 'p4tg'].forEach(id => $(id).addEventListener('input', debounce(() => renderers.t4(), 300)));
