@@ -163,7 +163,7 @@
 <p>His signal is short. AI systems need logging that is standardized across vendors, the way Log4j standardized logging for Java. A signal like this is hard to keep alive. Attention goes elsewhere, markets are saturated, and a faint message is easily lost in the light of louder ones. This paper is the author's attempt to document what will be lost if nobody listens.</p>
 <div class="callout">
   <b class="h">Attribution</b>
-  The core proposal, a standard logging layer for AI, is Paul Richards's. The author connected it to the responsibility index, the nine constraints of AI and the municipal framing. Where this paper adds technical detail from general practice, it says so.
+  The core proposal, a standard logging layer for AI, is Paul Richards's. The author connected it to the responsibility index, the <a href="https://wiki.richards.systems/pages/9-Constraints-of-AI_91389954.html">nine constraints of AI</a> and the municipal framing. Where this paper adds technical detail from general practice, it says so.
 </div>
 
 <h2 id="s2"><span class="n">2</span>The problem: no traceability</h2>
@@ -249,7 +249,7 @@
 <p>The corrective action can then be modeled as a control on the transition matrix. If P is the uncontrolled matrix and u is a correction applied when S₃ is detected, the governed matrix P<sub>u</sub> should satisfy πP<sub>u</sub> = π with most of π's mass on S₁, as in the stationary-distribution argument from the book. Log4AI lets a regulator or insurer verify that P<sub>u</sub> is what the operator says it is.</p>
 
 <h2 id="s7"><span class="n">7</span>Managerial influence and parametric design</h2>
-<p>The last of the author's nine constraints on AI says that AI must not lock in intention per negligence unless there is no managerial influence. In plain terms, a futures market on responsibility indices is acceptable only when no one who can steer the index also profits from its price.</p>
+<p>The last of the author's <a href="https://wiki.richards.systems/pages/9-Constraints-of-AI_91389954.html">nine constraints of AI</a> says that AI must not lock in intention per negligence unless there is no managerial influence. In plain terms, a futures market on responsibility indices is acceptable only when no one who can steer the index also profits from its price.</p>
 <p>The model for this is parametric insurance. A sensor measures an earthquake, and if the reading exceeds a threshold, a payout happens automatically. Nobody argues over whether the loss was "really" caused, and nobody can adjust the result after the fact. With more capital in the market, the trigger threshold can be set lower. This only works if the measurement is independent of the parties.</p>
 <h3>A working definition</h3>
 <div class="callout">
@@ -307,7 +307,8 @@
   <li><strong>Minimize, and set retention by purpose.</strong> Keep what accountability requires. Expire the rest.</li>
   <li><strong>Treat the logging layer itself as attack surface.</strong> The Log4Shell vulnerability in Log4j in 2021 showed that a logging library can become a route into a system. A Log4AI reference implementation must never execute or interpret logged content.</li>
 </ul>
-<p>This follows the author's constraint that greed must not blind us to the known fallacies of information management systems. Logging at this scale invites the same mistakes in a larger setting.</p>
+<blockquote>“don't let greed blind us from the limitations that persist in Information Management Systems” — Paul Richards, November 27, 2026</blockquote>
+<p>This follows the author's constraint, among the <a href="https://wiki.richards.systems/pages/9-Constraints-of-AI_91389954.html">nine constraints of AI</a>, that greed must not blind us to the limitations that persist in information management systems. Logging at this scale invites the same mistakes in a larger setting.</p>
 
 <h2 id="s10"><span class="n">10</span>Lessons from PLM installations</h2>
 <p>Paul Richards's field offers a precedent. Large PLM deployments such as Siemens Teamcenter and PTC Windchill are not out-of-the-box installations. They run license servers, CAD servers, bill-of-materials servers and others, each with different interfaces and protocols, including SOAP and others that predate today's REST habits. Getting such a system running means traversing logs across all of those components, and the vendors developed log conventions so administrators could do it.</p>

@@ -161,3 +161,6 @@ pre.json{background:var(--code);border:1px solid var(--rule);border-radius:6px;p
   #p6q select{min-width:112px}
   .flow{gap:.3rem}
 }
+
+blockquote.pq{margin:1rem 0;padding:.5rem 1rem;border-left:4px solid var(--accent);background:var(--card);font-style:italic;font-size:1.05rem}
+blockquote.pq cite{display:block;margin-top:.3rem;font:normal .8rem system-ui,sans-serif;color:var(--muted)}
