@@ -17,7 +17,7 @@
     return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p;
   }
   function chart(o) {
-    const narrow = window.innerWidth < 640, W = o.w || (narrow ? 440 : 680), H = o.h || (narrow ? 250 : 270), m = { l: 58, r: 16, t: 14, b: 44 };
+    const narrow = window.innerWidth < 640, W = o.w || (narrow ? 360 : 680), H = o.h || (narrow ? 250 : 270), m = { l: 58, r: 16, t: 14, b: 44 };
     const series = o.series || [], bands = o.bands || [];
     // legend laid out in rows above the plot area
     const legend = [...series, ...bands].filter(s => s.label), lay = []; let lx = m.l, lrow = 0;
@@ -102,7 +102,7 @@
   }
   function drawFields() {
     const v = $('s1v').value, fs = C.fieldsFor(v);
-    $('s1tbl').innerHTML = `<div class="tscroll"><table class="compact"><thead><tr><th>Field</th><th>Group</th><th>Type</th><th>Req.</th><th>Since</th><th>Meaning</th></tr></thead><tbody>${fs.map(f => `<tr class="${f.since !== '1.0' ? 'ok' : ''}"><td><code>${f.path}</code></td><td>${f.group}</td><td>${f.type}</td><td>${f.required ? 'yes' : ''}</td><td>${f.since}</td><td>${f.meaning}</td></tr>`).join('')}</tbody></table></div>`;
+    $('s1tbl').innerHTML = `<div class="tscroll"><table class="compact"><thead><tr><th>Field</th><th>Group</th><th>Type</th><th>Req.</th><th>Since</th><th>Meaning</th></tr></thead><tbody>${fs.map(f => `<tr class="${f.since !== '1.0' ? 'ok' : ''}"><td><code>${f.path.replace(/([._])/g, '$1<wbr>')}</code></td><td>${f.group}</td><td>${f.type}</td><td>${f.required ? 'yes' : ''}</td><td>${f.since}</td><td>${f.meaning}</td></tr>`).join('')}</tbody></table></div>`;
   }
   function drawEvo() {
     const kind = $('evk').value, path = $('evp').value.trim(), req = $('evr').checked;
@@ -141,7 +141,7 @@
       <rect x="20" y="14" width="${640 * cv.covered / cv.n}" height="26" fill="#2e7d32"/><rect x="${20 + 640 * cv.covered / cv.n}" y="14" width="${640 * cv.partial / cv.n}" height="26" fill="#d9822b"/><rect x="${20 + 640 * (cv.covered + cv.partial) / cv.n}" y="14" width="${640 * cv.gap / cv.n}" height="26" fill="#8a1c2b"/>
       <text x="22" y="62" font-size="12">${cv.covered} covered</text><text x="${20 + 640 * cv.covered / cv.n}" y="62" font-size="12">${cv.partial} partial</text><text x="${20 + 640 * (cv.covered + cv.partial) / cv.n}" y="62" font-size="12">${cv.gap} gaps: what Log4AI must add</text></g></svg><div class="cap">Share of Log4AI field groups already expressible in OpenTelemetry GenAI conventions or W3C PROV.</div></div>`;
     $('o2').innerHTML = cards([['Field groups', cv.n, 'in the Log4AI draft'], ['Covered', cv.covered, 'use as-is', 'good'], ['Partial', cv.partial, 'needs a convention'], ['Gaps', cv.gap, 'new work', 'bad'], ['Coverage score', pct(cv.score), 'covered + ½ partial']]) + bar +
-      `<div class="tscroll"><table class="compact"><thead><tr><th>Log4AI field</th><th>OpenTelemetry GenAI</th><th>W3C PROV</th><th>Status</th><th>Note</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.status === 'gap' ? 'hi' : r.status === 'covered' ? 'ok' : ''}"><td><code>${esc(r.field)}</code></td><td>${esc(r.otel)}</td><td>${esc(r.prov)}</td><td><b>${r.status}</b></td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table></div>`;
+      `<div class="tscroll"><table class="compact"><thead><tr><th>Log4AI field</th><th>OpenTelemetry GenAI</th><th>W3C PROV</th><th>Status</th><th>Note</th></tr></thead><tbody>${rows.map(r => `<tr class="${r.status === 'gap' ? 'hi' : r.status === 'covered' ? 'ok' : ''}"><td><code>${esc(r.field).replace(/([._,])/g, '$1<wbr>')}</code></td><td>${esc(r.otel)}</td><td>${esc(r.prov)}</td><td><b>${r.status}</b></td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table></div>`;
   };
   /* ======================= STEP 3: estimate P ======================= */
   const TRUE0 = { S1: [0.93, 0.05, 0.02], S2: [0.30, 0.55, 0.15], S3: [0.05, 0.15, 0.80], S3c: [0.60, 0.30, 0.10] };

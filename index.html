@@ -125,7 +125,7 @@
     <label>Random seed<input id="p3seed" type="number" value="42" step="1"></label>
     <label>&nbsp;<button id="p3run" class="btn">Re-run</button></label>
   </div>
-  <div id="p3t"></div>
+  <div id="p3t" class="tscroll"></div>
   <details><summary>Use your own log instead</summary>
     <p class="small">One event per line: <code>trace,step,state,corrected</code> where state is S1, S2 or S3 and corrected is 1 or 0 (optional). With at least 30 valid lines, this replaces the simulation.</p>
     <textarea id="p3csv" rows="5" placeholder="t1,0,S1,0&#10;t1,1,S3,1&#10;t1,2,S1,0"></textarea>
@@ -148,7 +148,7 @@
     <label>Breaches per day after the fix<input id="p4n2" type="number" value="0.03" step="0.01" min="0"></label>
   </div>
   <p class="small">The dashed line on the chart is the <strong>minimum R</strong> a deployment should reach for the use you pick. Higher-risk uses need a higher minimum. The three presets are placeholders. Type your own value to test any threshold.</p>
-  <div id="p4t"></div>
+  <div id="p4t" class="tscroll"></div>
   <div id="o4"></div>
 </section>
 <!-- 5 -->

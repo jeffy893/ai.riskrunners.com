@@ -150,3 +150,14 @@ pre.json{background:var(--code);border:1px solid var(--rule);border-radius:6px;p
 .flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font:600 .8rem system-ui,sans-serif;margin:.6rem 0}
 .flow span{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:.25rem .7rem}
 .flow i{font-style:normal;color:var(--muted)}
+
+/* ---------- mobile pass 2: tables that scroll right keep the first column frozen; keep it narrow enough to leave room ---------- */
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:330px){.grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .tscroll table.plain th:first-child,.tscroll table.plain td:first-child{white-space:normal;max-width:34vw;min-width:96px;padding-right:.5rem}
+  #p6q td:first-child{max-width:56vw}
+  #p6q input{min-width:170px}
+  #p6q select{min-width:112px}
+  .flow{gap:.3rem}
+}

@@ -78,6 +78,19 @@
   }
   @media (max-width:640px){.toc{columns:1}h1{font-size:1.8rem}}
 </style>
+<style>
+@media(max-width:640px){
+  .page{padding:2rem 1rem 3rem}
+  .logo{width:84px}
+  header.title{gap:1rem}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  table th,table td{min-width:96px}
+  table th[style]{width:auto!important}
+  table th:first-child,table td:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 var(--rule);z-index:1}
+  table th:first-child{background:#efece4;z-index:2}
+}
+@media print{table{display:table}}
+</style>
 </head>
 <body>
 <div class="page">
