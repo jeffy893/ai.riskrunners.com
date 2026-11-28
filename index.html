@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log4AI and MIND: Research Agenda Model — Risk Runners</title>
+<meta name="description" content="Interactive model of the Log4AI proposal: schema, standards crosswalk, Markov state estimation, responsibility index, managerial-influence tests and vendor verification. All in your browser.">
+<meta name="author" content="Integral Mass">
+<meta name="theme-color" content="#0f1f3d">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ai.riskrunners.com/">
+<meta property="og:title" content="Log4AI and MIND: Research Agenda Model">
+<meta property="og:description" content="A logging standard for AI, and the tests that decide when a responsibility index can be traded. Six interactive steps.">
+<meta property="og:image" content="https://ai.riskrunners.com/ai-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Risk Runners: Log4AI and MIND. A gear ring around three linked states, S1, S3 and S1, with a correction arrow returning from the degraded state.">
+<meta property="og:site_name" content="Risk Runners AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://ai.riskrunners.com/">
+<meta name="twitter:title" content="Log4AI and MIND: Research Agenda Model">
+<meta name="twitter:description" content="A logging standard for AI, and the tests that decide when a responsibility index can be traded. Six interactive steps.">
+<meta name="twitter:image" content="https://ai.riskrunners.com/ai-logo.png">
+<meta name="twitter:image:alt" content="Risk Runners: Log4AI and MIND. A gear ring around three linked states, S1, S3 and S1, with a correction arrow returning from the degraded state.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Risk Runners Presents · AI</div>
+    <h1>Log4AI: Research Agenda Model</h1>
+    <p class="sub">An interactive implementation of the six research steps in <em>The Municipal Information New Deal (MIND)</em>, a signal from Paul Richards. Everything runs in your browser. Nothing is uploaded.</p>
+    <div class="banner"><strong>Read this first.</strong> Every number you see comes from <em>synthetic</em> data or placeholder assumptions. These are tools for thinking and for testing methods, not findings about any AI vendor or deployment. Steps 3 and 6 accept your own evidence. Step 6 starts blank on purpose: it asserts nothing about any vendor.</div>
+  </div>
+</header>
+<div class="sticky">
+<div class="paperbar"><div class="wrap"><span><span class="ttl">The paper behind this model: <em>The Municipal Information New Deal (MIND)</em></span><span class="short">The paper behind this model</span></span><span class="pl"><a href="paper/2026-11-27_MIND_Log4AI_White-Paper.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a><a href="paper/2026-11-27_MIND_Log4AI_White-Paper.html" target="_blank" rel="noopener">HTML</a></span></div></div>
+<nav class="tabs" id="tabs"><div class="wrap">
+  <button data-tab="t0" class="on">Overview</button>
+  <button data-tab="t1">1 · Draft the schema</button>
+  <button data-tab="t2">2 · Map to standards</button>
+  <button data-tab="t3">3 · Estimate P</button>
+  <button data-tab="t4">4 · Compute R(t)</button>
+  <button data-tab="t5">5 · Influence tests</button>
+  <button data-tab="t6">6 · Verify vendors</button>
+</div></nav>
+</div>
+<main class="wrap">
+<!-- OVERVIEW -->
+<section id="t0" class="tab on">
+  <h2>The idea in 30 seconds</h2>
+  <div class="flow"><span>AI does something harmful</span><i>→</i><span>Was it in a bad state?</span><i>→</i><span>What corrected it, if anything?</span><i>→</i><span>Who held which duty?</span></div>
+  <p>Today those questions usually cannot be answered, because every AI vendor logs differently. <strong>Log4AI</strong> is a proposed common log format, like Log4j was for Java. With one, a bad outcome can be traced to a model state, a policy and a human decision. It also makes a measurement that no single party controls, which is the condition for trading a responsibility index.</p>
+  <div class="eqbox">R(t) = ∫ I dτ ÷ ( ∫ N dτ + λ ) &nbsp;&nbsp;·&nbsp;&nbsp; I = intention (duties held without damages) &nbsp;·&nbsp; N = negligence (breaches that caused damages)</div>
+  <h2>What this does</h2>
+  <p>Each tab implements one step of the research agenda (§12 of the paper). Each opens with a plain-English line and ends with a "Reading this" note.</p>
+  <div class="tscroll"><table class="plain">
+    <tr><th>Step</th><th>Paper</th><th>What you can do here</th></tr>
+    <tr><td><a href="#" data-go="t1">1 · Draft the schema</a></td><td>§5</td><td>Build a Log4AI record, see it validated live, and test whether a proposed schema change is safe for old records.</td></tr>
+    <tr><td><a href="#" data-go="t2">2 · Map to standards</a></td><td>§3, §5</td><td>See which Log4AI fields OpenTelemetry GenAI and W3C PROV already cover, and which gaps are new work.</td></tr>
+    <tr><td><a href="#" data-go="t3">3 · Estimate P from logs</a></td><td>§2, §6</td><td>Estimate the S1/S2/S3 transition matrix from logged events, then see how much a correction policy lowers time in the degraded state.</td></tr>
+    <tr><td><a href="#" data-go="t4">4 · Compute R(t)</a></td><td>Eq. 1</td><td>Simulate deployments and check whether the responsibility index separates well-governed from poorly governed ones.</td></tr>
+    <tr><td><a href="#" data-go="t5">5 · Test managerial influence</a></td><td>§4.5, §7</td><td>Run the three tests on a proposed index. Then edit a hash-chained log and watch tampering get caught.</td></tr>
+    <tr><td><a href="#" data-go="t6">6 · Verify vendor practices</a></td><td>§3</td><td>Record what a vendor documents about log storage. An answer counts only with a source.</td></tr>
+  </table></div>
+  <div class="callout warn"><b>Limits</b>Step 3 treats the state labels as given. Defining S1 to S3 for a real system is an open problem. Step 4 targets are placeholders. The step 2 mapping is the author's reading of public specifications, which are still changing. Nothing here is legal, actuarial, insurance or investment advice.</div>
+  <p class="small">Files: <code>js/core.js</code> holds all of the math and runs in Node (<code>node test.js</code>). <code>js/ui.js</code> draws the charts. There are no external libraries.</p>
+</section>
+<!-- 1 -->
+<section id="t1" class="tab">
+  <h2>1 · Draft the Log4AI schema</h2>
+  <p>Pick values below and a record is built, hashed and validated as you type. The schema may only grow: columns are added, never dropped, retyped or redefined.</p>
+  <div class="callout plain"><b>In plain English</b>One record shape for every AI vendor. Rules catch records that would leave an investigator guessing, such as a jump from a bad state back to a healthy one with no explanation of what fixed it.</div>
+  <div class="panel grid" id="s1form"></div>
+  <div class="two">
+    <div><div class="two" style="grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.4rem"><button id="s1good" class="btn" style="background:var(--ok)">Load a good example</button><button id="s1bad" class="btn">Load a bad example</button></div><div id="s1val"></div></div>
+    <pre class="json" id="s1json"></pre>
+  </div>
+  <h3>Can the schema change this way?</h3>
+  <div class="panel grid">
+    <label>Change<select id="evk"><option value="add">Add a column</option><option value="drop">Drop a column</option><option value="rename">Rename a column</option><option value="retype">Change a column's type</option><option value="redefine">Change a column's meaning</option><option value="deprecate">Deprecate a column</option></select></label>
+    <label>Column path<input id="evp" value="state.to"></label>
+    <label class="chk" style="align-self:center"><input type="checkbox" id="evr"> Make it required</label>
+  </div>
+  <div id="evo"></div>
+  <details><summary>All fields</summary><div id="s1tbl"></div></details>
+  <div class="callout"><b>Reading this</b>Old records are never rewritten, so every reader must be able to interpret a record from any past date. Adding an optional column keeps that true. Dropping, retyping or redefining a column makes old records silently wrong. Switch the version to 1.1 to see an added column (<code>region</code>).</div>
+</section>
+<!-- 2 -->
+<section id="t2" class="tab">
+  <h2>2 · Map Log4AI to existing standards</h2>
+  <p>For each Log4AI field group, this lists the nearest OpenTelemetry GenAI convention and W3C PROV term, and marks whether it is covered, partly covered, or a gap.</p>
+  <div class="callout plain"><b>In plain English</b>We should reuse what exists. Red rows are the new work: AI states, corrections, harm links and tamper-evidence. Nothing in the existing standards covers them.</div>
+  <div class="panel grid"><label>Show<select id="xw"><option value="all">All rows</option><option value="gap">Gaps only</option><option value="partial">Partial only</option><option value="covered">Covered only</option></select></label></div>
+  <div id="o2"></div>
+  <div class="callout warn"><b>Verify before relying on this</b>The mapping is the author's reading of public specifications from general knowledge, not a checked citation. OpenTelemetry's GenAI conventions are still evolving, and attribute names have changed between versions.</div>
+</section>
+<!-- 3 -->
+<section id="t3" class="tab">
+  <h2>3 · Estimate the transition matrix P from logs</h2>
+  <p>An AI system moves between S1 (healthy), S2 (untested or drifting) and S3 (degraded). From logged states, count the moves and estimate each row of P. Then ask what a correction policy buys.</p>
+  <div class="callout plain"><b>In plain English</b>Without logs you cannot say how often a system goes bad or how quickly it recovers. With logs you can, and you can test whether "correct it when detected" really shortens the time spent bad.</div>
+  <div class="panel grid">
+    <label>Traces<input id="p3n" type="number" value="300" step="50" min="20" max="2000"></label>
+    <label>Steps per trace<input id="p3k" type="number" value="60" step="10" min="10" max="300"></label>
+    <label>True share of S3 steps corrected (q)<input id="p3q" type="number" value="0.5" step="0.1" min="0" max="1"></label>
+    <label>Random seed<input id="p3seed" type="number" value="42" step="1"></label>
+    <label>&nbsp;<button id="p3run" class="btn">Re-run</button></label>
+  </div>
+  <div id="p3t"></div>
+  <details><summary>Use your own log instead</summary>
+    <p class="small">One event per line: <code>trace,step,state,corrected</code> where state is S1, S2 or S3 and corrected is 1 or 0 (optional). With at least 30 valid lines, this replaces the simulation.</p>
+    <textarea id="p3csv" rows="5" placeholder="t1,0,S1,0&#10;t1,1,S3,1&#10;t1,2,S1,0"></textarea>
+  </details>
+  <div id="o3"></div>
+</section>
+<!-- 4 -->
+<section id="t4" class="tab">
+  <h2>4 · Compute the responsibility index R(t)</h2>
+  <p>Equation 1 turns logged duty events (I) and damage-linked breaches (N) into an index over time. Simulate deployments and check whether the index separates governance quality.</p>
+  <div class="callout plain"><b>In plain English</b>A deployment earns a high score by holding many duties without causing damage. A new one with no history scores zero, not infinity. How high is high enough depends on the stakes.</div>
+  <div class="panel grid">
+    <label>Days<input id="p4d" type="number" value="365" step="30" min="30" max="1000"></label>
+    <label>Simulated deployments per profile<input id="p4r" type="number" value="150" step="50" min="20" max="400"></label>
+    <label>Untested baseline λ<input id="p4l" type="number" value="5" step="1" min="0.1"></label>
+    <label>Policy setting (target R)<select id="p4tg"></select></label>
+  </div>
+  <div id="p4t"></div>
+  <div id="o4"></div>
+</section>
+<!-- 5 -->
+<section id="t5" class="tab">
+  <h2>5 · Test for managerial influence</h2>
+  <p>A responsibility index can be traded only if nobody who can steer it also profits from its price. Answer the questions for a proposed index. Any "yes" means managerial influence.</p>
+  <div class="callout plain"><b>In plain English</b>An earthquake sensor works because no one can change the earthquake or the reading. An AI index works only if no one can change the AI's behavior, the log, or the payout after the contract starts.</div>
+  <div class="panel grid"><label>Start from an example<select id="p5preset"></select></label></div>
+  <div id="p5q"></div>
+  <div id="o5"></div>
+  <h3>Why logs must be tamper-evident</h3>
+  <p>Test 2 fails if the operator can quietly edit the log. Each entry below carries a SHA-256 hash of itself plus the previous hash. Publish the chain to an independent party, then change any line.</p>
+  <div class="panel">
+    <textarea id="chtxt" rows="7"></textarea>
+    <div class="grid" style="margin-top:.6rem"><button id="chpub" class="btn">Publish anchor</button><button id="chtamper" class="btn" style="background:var(--warn)">Tamper with the correction entry</button><button id="chreset" class="btn" style="background:#555">Reset</button></div>
+  </div>
+  <div id="chout"></div>
+  <div class="callout"><b>Reading this</b>The three tests describe structure, not intent: a well-meaning operator still fails test 2 if it holds the only copy of the log. Whether these three tests are sufficient, and where partial influence falls, is an open question for actuaries and securities lawyers.</div>
+</section>
+<!-- 6 -->
+<section id="t6" class="tab">
+  <h2>6 · Verify vendor storage practices</h2>
+  <p>Section 3 of the paper is general practice, not documented fact. Use this to replace each assumption with an answer and a source for one vendor.</p>
+  <div class="callout plain"><b>In plain English</b>A blank form. An answer with no source does not count, so a confident guess cannot pass as a fact.</div>
+  <div class="panel grid"><label>Vendor or product<input id="vname" placeholder="e.g. the product you are assessing"></label></div>
+  <div id="o6"></div>
+  <div class="tscroll" id="p6q"></div>
+</section>
+</main>
+<!-- ===== SHARED FOOTER (adapted from wealth.riskrunners.com / street.riskrunners.com) ===== -->
+<footer>
+    <div class="brand">RISK RUNNERS AI</div>
+    <p>Log4AI: a logging standard for AI, and the Municipal Information New Deal</p>
+    <p style="margin-top: 8px;">A Risk Runners Project</p>
+    <div class="footer-links">
+        <a href="https://github.com/jeffy893/ai.riskrunners.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Risk Runners AI Codebase
+        </a>
+        <a href="https://jeffersonrichards.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 0H2.4C1.07 0 0 1.07 0 2.4v11.2C0 14.93 1.07 16 2.4 16h11.2c1.33 0 2.4-1.07 2.4-2.4V2.4C16 1.07 14.93 0 13.6 0zM4.75 13.6H2.4V6h2.35v7.6zM3.58 5.03a1.36 1.36 0 110-2.72 1.36 1.36 0 010 2.72zM13.6 13.6h-2.35V9.92c0-.88-.02-2.01-1.23-2.01-1.23 0-1.42.96-1.42 1.95v3.74H6.25V6h2.26v1.04h.03c.31-.6 1.08-1.23 2.22-1.23 2.38 0 2.82 1.56 2.82 3.6v4.19z"/></svg>
+            Connect with the Founder
+        </a>
+        <a href="https://www.riskrunners.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm5.3 4.7h-2.2c-.2-1-.6-1.9-1.1-2.6a6 6 0 013.3 2.6zM8 1.3c.7.8 1.2 1.9 1.5 3.4h-3C6.8 3.2 7.3 2.1 8 1.3zM1.5 9.3a6.4 6.4 0 010-2.6h2.6a13 13 0 000 2.6H1.5zm1.2 1.4h2.2c.2 1 .6 1.9 1.1 2.6a6 6 0 01-3.3-2.6zM4.9 4.7H2.7a6 6 0 013.3-2.6c-.5.7-.9 1.6-1.1 2.6zm3.1 10c-.7-.8-1.2-1.9-1.5-3.4h3c-.3 1.5-.8 2.6-1.5 3.4zm1.8-4.7H6.2a11.5 11.5 0 010-4h3.6a11.5 11.5 0 010 4zm.2 3.3c.5-.7.9-1.6 1.1-2.6h2.2a6 6 0 01-3.3 2.6zm1.4-4h2.6a6.4 6.4 0 000-2.6h-2.6a13 13 0 010 2.6z"/></svg>
+            Risk Runners Central Links
+        </a>
+    </div>
+    <div class="footer-compliance">Research tool built on synthetic data and placeholder assumptions. Not legal, actuarial, insurance or investment advice.</div>
+    <p class="footer-paper">Companion to the white paper <a href="paper/2026-11-27_MIND_Log4AI_White-Paper.pdf"><em>The Municipal Information New Deal (MIND)</em></a> (PDF). Signal by Paul Richards. Published by Perry Dime Publications.</p>
+    <p style="margin-top: 18px;">&copy; Integral Mass</p>
+</footer>
+<!-- ===== /SHARED FOOTER ===== -->
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
