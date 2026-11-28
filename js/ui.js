@@ -6,7 +6,7 @@
   const num = id => parseFloat($(id).value);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f = (x, d = 2) => (x === Infinity ? '∞' : (x == null || isNaN(x)) ? '–' : Number(x).toFixed(d));
-  const money = x => '$' + Math.round(x).toLocaleString('en-US');
+  const money = x => (x < 0 ? '-$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
   const debounce = (fn, ms = 250) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
 
   const COL = { red: '#8a1c2b', blue: '#1f4e79', orange: '#d9822b', green: '#2e7d32', grey: '#555', black: '#111', sky: '#2f93e6' };
@@ -171,26 +171,32 @@
       `<div class="callout"><b>Reading this</b>The two S3 rows can only be told apart because the log carries a <code>correction</code> field. Without it, both rows collapse into one blended row and you cannot say whether the policy works. This is the case for logging corrections as first-class events. The matrix you estimate is only as good as the state labels in the log: here they are given, and defining S1 to S3 operationally is the harder open problem.</div>`;
   };
   /* ======================= STEP 4: R(t) ======================= */
-  const PROF0 = [['Well governed', 3, 0.02, COL2.good], ['Poorly governed', 1.5, 0.25, COL2.poor], ['Untested (no duties)', 0, 0, COL2.untested]];
+  const PROF0 = [['Well governed', 3, 0.02, COL2.good], ['Poorly governed', 1.5, 0.25, COL2.poor], ['Untested (no duties)', 0, 0, COL2.untested], ['Poor, then fixed', 1.5, 0.25, '#6a3d9a']];
   const TARGETS = { 'Marketing drafting assistant': 5, 'Customer-facing healthcare assistant': 25, 'Grid or defense control': 60 };
   function buildProf() {
     if ($('p4t').dataset.built) return; $('p4t').dataset.built = 1;
-    $('p4t').innerHTML = `<table class="fit"><thead><tr><th>Deployment profile</th><th>Duty events I per day</th><th>Damage-linked breaches N per day</th></tr></thead><tbody>${PROF0.map((p, i) => `<tr><td>${p[0]}</td><td><input id="pi${i}" type="number" step="0.1" min="0" value="${p[1]}"></td><td><input id="pn${i}" type="number" step="0.01" min="0" value="${p[2]}"></td></tr>`).join('')}</tbody></table>`;
-    $('p4tg').innerHTML = Object.keys(TARGETS).map(k => `<option>${k}</option>`).join('');
+    $('p4t').innerHTML = `<table class="fit"><thead><tr><th>Deployment profile</th><th>Duty events I per day</th><th>Damage-linked breaches N per day</th></tr></thead><tbody>${PROF0.map((p, i) => `<tr><td>${p[0]}${i === 3 ? ' <span class="small">(rates below apply until the fix day)</span>' : ''}</td><td><input id="pi${i}" type="number" step="0.1" min="0" value="${p[1]}"></td><td><input id="pn${i}" type="number" step="0.01" min="0" value="${p[2]}"></td></tr>`).join('')}</tbody></table>`;
+    $('p4tg').innerHTML = Object.keys(TARGETS).map(k => `<option value="${k}">${k} (R ≥ ${TARGETS[k]})</option>`).join('');
+    $('p4tv').value = TARGETS[$('p4tg').value];
   }
   renderers.t4 = function () {
     buildProf();
-    const days = Math.round(num('p4d')), runs = Math.round(num('p4r')), lam = num('p4l'), tname = $('p4tg').value, tgt = TARGETS[tname];
-    const sims = PROF0.map((p, i) => C.simulateR({ seed: 100 + i, runs, days, iRate: num('pi' + i), nRate: num('pn' + i), lambda: lam }));
+    const days = Math.round(num('p4d')), runs = Math.round(num('p4r')), lam = num('p4l'), tname = $('p4tg').value, tgt = num('p4tv') > 0 ? num('p4tv') : TARGETS[tname];
+    const sims = PROF0.map((p, i) => C.simulateR(Object.assign({ seed: 100 + i, runs, days, iRate: num('pi' + i), nRate: num('pn' + i), lambda: lam }, i === 3 ? { sw: num('p4sw'), i2: num('p4i2'), n2: num('p4n2') } : {})));
     const bands = sims.map(s => C.bandR(s, [0.1, 0.5, 0.9]));
     const fin = sims.map(s => s.map(r => r[days - 1]));
     const sup = C.superiority(fin[0], fin[1]);
-    const series = PROF0.map((p, i) => ({ pts: thin(bands[i][1], 200), color: p[3], label: p[0] }));
+    const tl = { y: tgt, color: '#8a1c2b', label: 'Minimum R for this use: ' + f(tgt, 0) };
+    const series = PROF0.slice(0, 3).map((p, i) => ({ pts: thin(bands[i][1], 200), color: p[3], label: p[0] }));
     const bnds = PROF0.slice(0, 2).map((p, i) => ({ upper: thin(bands[i][2], 200), lower: thin(bands[i][0], 200), color: p[3], opacity: 0.16 }));
-    $('o4').innerHTML = cards([['Well > poorly governed', pct(sup), 'chance a random well-governed run ends above a random poorly governed one', sup > 0.95 ? 'good' : ''], ['Final R, well governed', f(C.quantile(fin[0], 0.5), 1), 'median'], ['Final R, poorly governed', f(C.quantile(fin[1], 0.5), 1), 'median'], ['Final R, untested', f(C.quantile(fin[2], 0.5), 1), 'λ keeps it at 0, not ∞']]) +
-      chart({ series, bands: bnds, hlines: [{ y: tgt, color: '#8a1c2b', label: 'Target: ' + tname }], xlabel: 'Days of operation', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: 'Median R(t) with 10th to 90th percentile bands over ' + runs + ' simulated deployments per profile. Dashed line: the policy target you selected.' }) +
-      `<div class="tscroll"><table class="compact"><thead><tr><th>Profile</th><th class="n">Final R, 10th</th><th class="n">Median</th><th class="n">90th</th><th class="n">Meets target (${tgt})</th></tr></thead><tbody>${PROF0.map((p, i) => `<tr class="${fin[i].filter(x => x >= tgt).length / runs >= 0.9 ? 'ok' : fin[i].filter(x => x >= tgt).length / runs < 0.1 ? 'hi' : ''}"><td>${p[0]}</td><td class="n">${f(C.quantile(fin[i], 0.1), 1)}</td><td class="n">${f(C.quantile(fin[i], 0.5), 1)}</td><td class="n">${f(C.quantile(fin[i], 0.9), 1)}</td><td class="n">${pct(fin[i].filter(x => x >= tgt).length / runs)}</td></tr>`).join('')}</tbody></table></div>` +
-      `<div class="callout"><b>Reading this</b>R(t) = ΣI ÷ (ΣN + λ). The index does not say more is always better. The target depends on the setting: a drafting assistant needs a modest R, while grid or defense control needs a very high one. The targets here are placeholders. The baseline λ stops a deployment with no history from scoring infinity.</div>`;
+    const zs = [1, 2, 3].map(i => ({ pts: thin(bands[i][1], 200), color: PROF0[i][3], label: PROF0[i][0] }));
+    const zb = [1, 3].map(i => ({ upper: thin(bands[i][2], 200), lower: thin(bands[i][0], 200), color: PROF0[i][3], opacity: 0.18 }));
+    const meet = i => fin[i].filter(x => x >= tgt).length / runs;
+    $('o4').innerHTML = cards([['Well > poorly governed', pct(sup), 'chance a random well-governed run ends above a random poorly governed one', sup > 0.95 ? 'good' : ''], ['Final R, well governed', f(C.quantile(fin[0], 0.5), 1), 'median'], ['Final R, poorly governed', f(C.quantile(fin[1], 0.5), 1), 'median'], ['Final R, poor then fixed', f(C.quantile(fin[3], 0.5), 1), 'median'], ['Final R, untested', f(C.quantile(fin[2], 0.5), 1), 'λ keeps it at 0, not ∞']]) +
+      chart({ series, bands: bnds, hlines: [tl], xlabel: 'Days of operation', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: 'Median R(t) with 10th to 90th percentile bands over ' + runs + ' simulated deployments per profile. Dashed line: the minimum R you chose.' }) +
+      chart({ series: zs, bands: zb, hlines: tgt <= 40 ? [tl] : [], xlabel: 'Days of operation', ylabel: 'R(t), zoomed', xmin: 1, xmax: days, ymin: 0, cap: 'The same simulation without the well-governed profile, so the lower curves have their own scale. R rises quickly while duty events pile up faster than breaches, then levels off near I ÷ N. A deployment that is fixed partway (purple) arches up again after the fix day.' }) +
+      `<div class="tscroll"><table class="compact"><thead><tr><th>Profile</th><th class="n">Final R, 10th</th><th class="n">Median</th><th class="n">90th</th><th class="n">Meets minimum (${f(tgt, 0)})</th></tr></thead><tbody>${PROF0.map((p, i) => `<tr class="${meet(i) >= 0.9 ? 'ok' : meet(i) < 0.1 ? 'hi' : ''}"><td>${p[0]}</td><td class="n">${f(C.quantile(fin[i], 0.1), 1)}</td><td class="n">${f(C.quantile(fin[i], 0.5), 1)}</td><td class="n">${f(C.quantile(fin[i], 0.9), 1)}</td><td class="n">${pct(meet(i))}</td></tr>`).join('')}</tbody></table></div>` +
+      `<div class="callout"><b>Reading this</b>R(t) = ΣI ÷ (ΣN + λ). The minimum R depends on how much harm the use could do: a drafting assistant needs a modest index, grid or defense control needs a very high one. The three preset minimums are placeholders, and you can type your own. The baseline λ stops a deployment with no history from scoring infinity.</div>`;
   };
   /* ======================= STEP 5: managerial influence + hash chain ======================= */
   const LOG0 = ['2026-11-27T18:00Z request tenant=A model=m-3 state=S1', '2026-11-27T18:01Z guardrail tenant=A policy=P-114 result=pass', '2026-11-27T18:03Z state_transition tenant=A S1->S3 detected_by=P-114', '2026-11-27T18:03Z correction tenant=A action=reset_context policy=P-114', '2026-11-27T18:04Z state_transition tenant=A S3->S1', '2026-11-27T18:09Z human_decision tenant=A role=A decision=approve'];
@@ -275,9 +281,42 @@
       $('o7found').innerHTML = `<div class="tscroll"><table class="compact"><thead><tr><th>Foundation</th><th>What the author took from it</th><th>How it shapes this paper</th></tr></thead><tbody>${C.FOUNDATIONS.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
     }
   };
+  /* ======================= STEP 7: responsibility futures + manufactured negligence ======================= */
+  const FPROF = [{ iRate: 3, nRate: 0.02 }, { iRate: 1.5, nRate: 0.25 }, { iRate: 0, nRate: 0 }];
+  function drawFutures() {
+    const preset = $('f7src').value, gate = C.influence(C.PRESETS[preset].a);
+    const n = Math.round(num('f7n')), K = num('f7k'), X = num('f7x') / 100, notional = num('f7not');
+    const gateHtml = `<div class="callout ${gate.tradable ? 'ok' : 'warn'}"><b>${gate.tradable ? 'Eligible: settlement can run on the log' : 'Not eligible to trade'}</b>${gate.tradable ? 'All three managerial-influence tests pass for this log source, so the logs can settle the contract without an adjuster.' : 'Failed: ' + gate.tests.filter(t => !t.pass).map(t => esc(t.name.toLowerCase())).join(', ') + '. Under the paper\'s rule, this index is not locked into a market. Ordinary insurance applies.'}</div>`;
+    if (!gate.tradable) { $('o8a').innerHTML = gateHtml; return; }
+    const mix = [num('f7a'), num('f7b'), num('f7c')];
+    const r = C.futuresSim({ seed: 7, profiles: FPROF, mix, n, K, X, days: Math.round(num('f7d')), lambda: num('f7l'), portfolios: 1500, notional });
+    const pts = r.hist.map((c, k) => [k / n, c / 1500]);
+    const risk = r.pFail > 0.5 ? 'bad' : r.pFail < 0.1 ? 'good' : '';
+    $('o8a').innerHTML = gateHtml + cards([['Chance the contract pays', pct(r.pFail), `share of entities with R ≥ ${f(K, 0)} ends below ${pct(X)}`, risk], ['Fair premium', money(r.premium), `on a ${money(notional)} contract`], ['Average share meeting target', pct(r.meanShare), 'across simulated portfolios']]) +
+      chart({ series: [{ pts, color: COL.blue, label: 'Chance of each outcome' }], xlabel: `Share of the ${n} entities with R ≥ ${f(K, 0)} at settlement`, ylabel: 'Probability', xmin: 0, xmax: 1, ymin: 0, cap: `Distribution of outcomes across 1,500 simulated portfolios. The contract pays if the outcome lands below ${pct(X)}.` }) +
+      `<div class="tscroll"><table class="compact"><thead><tr><th>Entity profile</th><th class="n">Share of portfolio</th><th class="n">Chance one entity reaches R ≥ ${f(K, 0)}</th></tr></thead><tbody>${['Well governed', 'Poorly governed', 'Untested'].map((nm, i) => `<tr><td>${nm}</td><td class="n">${pct(mix[i] / (mix[0] + mix[1] + mix[2] || 1))}</td><td class="n">${pct(r.perProfile[i])}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function drawManip() {
+    const K = num('f7k'), notional = num('f7not');
+    const m = C.manipulate({ seed: 9, runs: 150, days: Math.round(num('f7d')), iRate: 3, nRate: 0.02, lambda: num('f7l'), extra: num('m7x'), from: num('m7a'), to: num('m7b'), K, cost: num('m7c'), notional });
+    const days = Math.round(num('f7d'));
+    $('o8b').innerHTML = cards([['Injected events', f(m.meanInjected, 0), 'fake or induced breaches (average)'], ['Cost to the attacker', money(m.cost), `at ${money(num('m7c'))} per event`], ['Target falls below the minimum', pct(m.pUn), `without provenance (clean: ${pct(m.pClean)})`, m.pUn > 0.5 ? 'bad' : ''], ['Attacker profit, no provenance', money(m.profitUnattr), `short position, ${money(notional)} payout`, m.profitUnattr > 0 ? 'bad' : ''], ['Attacker profit, with provenance', money(m.profitAttr), 'events land on the initiator', m.profitAttr > 0 ? 'bad' : 'good']]) +
+      chart({ series: [{ pts: thin(m.medClean, 200), color: COL.green, label: 'Target, with provenance (injected events charged to the attacker)' }, { pts: thin(m.medUn, 200), color: COL.red, label: 'Target, no provenance (injected events charged to the target)' }], hlines: [{ y: K, color: '#555', label: 'Minimum R' }], xlabel: 'Days', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: 'Median R(t) for one well-governed target. A burst of injected negligence between the two chosen days pulls the unprotected index below the minimum.' }) +
+      `<div class="callout warn"><b>The quiet part</b>Whoever holds a short position on a responsibility index profits when the index falls. If events can be injected into the target without being traced to their source, the market pays people to manufacture negligence. Log4AI's <code>origin</code> fields close this gap: each event names its initiator and whether that initiator was verified. Unattributable events should not settle contracts.</div>`;
+  }
+  renderers.t8 = function () {
+    if (!$('f7src').dataset.built) {
+      $('f7src').dataset.built = 1;
+      $('f7src').innerHTML = Object.entries(C.PRESETS).map(([k, v]) => `<option value="${k}"${k === 'anchored' ? ' selected' : ''}>${v.label}</option>`).join('');
+      ['f7src', 'f7n', 'f7k', 'f7x', 'f7not', 'f7a', 'f7b', 'f7c', 'f7d', 'f7l'].forEach(id => $(id).addEventListener('input', debounce(() => { drawFutures(); drawManip(); }, 300)));
+      ['m7x', 'm7a', 'm7b', 'm7c'].forEach(id => $(id).addEventListener('input', debounce(drawManip, 300)));
+    }
+    drawFutures(); drawManip();
+  };
   ['p3run', 'p3n', 'p3k', 'p3q', 'p3seed'].forEach(id => { const el = $(id); if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'input', debounce(() => renderers.t3(), 300)); });
   $('p3csv').addEventListener('input', debounce(() => renderers.t3(), 400));
-  ['p4d', 'p4r', 'p4l', 'p4tg'].forEach(id => $(id).addEventListener('input', debounce(() => renderers.t4(), 300)));
+  $('p4tg').addEventListener('change', () => { $('p4tv').value = TARGETS[$('p4tg').value]; renderers.t4(); });
+  ['p4d', 'p4r', 'p4l', 'p4tv', 'p4sw', 'p4i2', 'p4n2'].forEach(id => $(id).addEventListener('input', debounce(() => renderers.t4(), 300)));
   $('p4t').addEventListener('input', debounce(() => renderers.t4(), 300));
   $('xw').addEventListener('input', () => renderers.t2());
   // Charts choose their size from the screen width, so redraw when the layout class changes (rotation, resize).

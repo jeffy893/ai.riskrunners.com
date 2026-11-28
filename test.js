@@ -25,4 +25,19 @@ assert.strictEqual(C.firstBreak(ch, ['a', 'b', 'c']), -1); assert.strictEqual(C.
 assert.strictEqual(C.checkEvolution(C.FIELDS, { kind: 'drop', path: 'state.to' }).ok, false);
 assert.strictEqual(C.checkEvolution(C.FIELDS, { kind: 'add', path: 'newcol', required: false }).ok, true);
 console.log(C.coverage());
+
+/* ---- step 7 ---- */
+const prof = [{ iRate: 3, nRate: 0.02 }, { iRate: 1.5, nRate: 0.25 }, { iRate: 0, nRate: 0 }];
+const fs = C.futuresSim({ seed: 3, profiles: prof, mix: [0.7, 0.2, 0.1], n: 20, K: 25, X: 0.7, days: 365, lambda: 5, portfolios: 1000, notional: 1e6 });
+console.log('futures pFail', fs.pFail, 'meanShare', fs.meanShare.toFixed(2), 'per profile', fs.perProfile);
+assert(fs.perProfile[0] > 0.95 && fs.perProfile[1] < 0.05);
+const fs2 = C.futuresSim({ seed: 3, profiles: prof, mix: [0.3, 0.5, 0.2], n: 20, K: 25, X: 0.7, days: 365, lambda: 5, portfolios: 1000, notional: 1e6 });
+assert(fs2.pFail > fs.pFail);
+const mp = C.manipulate({ seed: 5, runs: 150, days: 365, iRate: 3, nRate: 0.02, lambda: 5, extra: 0.3, from: 100, to: 250, K: 25, cost: 200, notional: 1e6 });
+console.log('manip pClean', mp.pClean, 'pUn', mp.pUn, 'inj', mp.meanInjected.toFixed(0), 'profit unattr', Math.round(mp.profitUnattr), 'attr', Math.round(mp.profitAttr));
+assert(mp.pUn > mp.pClean && mp.profitUnattr > mp.profitAttr);
+const sw = C.simulateR({ seed: 1, runs: 50, days: 365, iRate: 1.5, nRate: 0.25, lambda: 5, sw: 180, i2: 3.5, n2: 0.03 });
+assert(C.quantile(sw.map(r => r[364]), 0.5) > C.quantile(sw.map(r => r[179]), 0.5));
+console.log('step 7 ok');
+
 console.log('ok');

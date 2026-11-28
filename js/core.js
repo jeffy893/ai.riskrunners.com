@@ -86,6 +86,8 @@
     ['Humans', 'human.role', 'enum', false, '1.0', 'RACI role: R, A, C or I'],
     ['Humans', 'human.decision', 'enum', false, '1.0', 'approve, override, escalate, none'],
     ['Outcome', 'outcome.harm_report_id', 'string', false, '1.0', 'Link to a damages report'],
+    ['Origin', 'origin.initiator', 'string', false, '1.1', 'Who or what started this event (user, agent, external system)'],
+    ['Origin', 'origin.attested', 'boolean', false, '1.1', 'Whether the initiator was verified by an independent party'],
     ['Integrity', 'integrity.prev_hash', 'hash', true, '1.0', 'Hash of the previous record in the chain'],
     ['Integrity', 'integrity.hash', 'hash', true, '1.0', 'Hash of this record'],
     ['Identity', 'region', 'string', false, '1.1', 'Added in 1.1 to show a safe, additive change']
@@ -148,6 +150,7 @@
     ['human.id', 'User or enduser attributes', 'Agent (person)', 'covered', ''],
     ['human.role, human.decision', 'None', 'Association role', 'partial', 'PROV can name an agent\'s role. RACI roles and decisions are not standardized.'],
     ['outcome.harm_report_id', 'None', 'wasInfluencedBy (loosely)', 'gap', 'Linking a record to later damages, causation and duty is new.'],
+    ['origin.initiator, origin.attested', 'None', 'wasAttributedTo / wasAssociatedWith', 'partial', 'PROV can attribute an activity to an agent. Verification of the initiator is not standardized.'],
     ['integrity.prev_hash, integrity.hash', 'None', 'None', 'gap', 'Hash chaining and third-party anchoring are not part of either standard.']
   ].map(a => ({ field: a[0], otel: a[1], prov: a[2], status: a[3], note: a[4] }));
   C.coverage = function () {
@@ -213,7 +216,7 @@
     const rnd = C.rng(o.seed), out = [];
     for (let k = 0; k < o.runs; k++) {
       let I = 0, N = 0; const r = [];
-      for (let d = 1; d <= o.days; d++) { I += C.poisson(o.iRate, rnd); N += C.poisson(o.nRate, rnd); r.push(I / (N + o.lambda)); }
+      for (let d = 1; d <= o.days; d++) { const sw = o.sw && d > o.sw; I += C.poisson(sw ? o.i2 : o.iRate, rnd); N += C.poisson(sw ? o.n2 : o.nRate, rnd); r.push(I / (N + o.lambda)); }
       out.push(r);
     }
     return out;
@@ -296,6 +299,39 @@
     ['Optionality and loyalty', 'Each is unreal without the other.', 'A common log format keeps the option to leave a vendor, which makes staying a real choice.'],
     ['Shareholder to stakeholder', 'The author\'s unverified observation: the economy is shifting toward stakeholder priorities as credit is steered to productive lending. Invest in shareholder businesses, work for stakeholder ones.', 'Stakeholders can hold a business to account only if they can see its record.']
   ];
+
+  /* ---------- Step 7: responsibility futures and manufactured negligence ---------- */
+  /* A contract on the distribution of R across n entities: pays notional if the share of entities with R >= K at settlement is below X. */
+  C.futuresSim = function (o) {
+    const rnd = C.rng(o.seed);
+    const finals = o.profiles.map((p, i) => C.simulateR({ seed: o.seed + 11 * i, runs: 300, days: o.days, iRate: p.iRate, nRate: p.nRate, lambda: o.lambda, sw: p.sw, i2: p.i2, n2: p.n2 }).map(r => r[o.days - 1]));
+    const w = o.mix, tot = w.reduce((a, b) => a + b, 0) || 1, cum = [w[0] / tot, (w[0] + w[1]) / tot];
+    const hist = new Array(o.n + 1).fill(0); let fail = 0, sum = 0;
+    for (let m = 0; m < o.portfolios; m++) {
+      let ok = 0;
+      for (let e = 0; e < o.n; e++) { const u = rnd(), k = u < cum[0] ? 0 : u < cum[1] ? 1 : 2, a = finals[k]; if (a[Math.floor(rnd() * a.length)] >= o.K) ok++; }
+      hist[ok]++; sum += ok / o.n; if (ok / o.n < o.X) fail++;
+    }
+    const pFail = fail / o.portfolios;
+    return { hist, pFail, premium: pFail * o.notional, meanShare: sum / o.portfolios, perProfile: finals.map(a => a.filter(x => x >= o.K).length / a.length) };
+  };
+  /* An outsider injects extra negligence events into a target. Without provenance they land on the target; with provenance they land on the initiator. */
+  C.manipulate = function (o) {
+    const rnd = C.rng(o.seed), days = o.days, clean = [], unattr = [], finC = [], finU = []; let injected = 0;
+    for (let r = 0; r < o.runs; r++) {
+      let I = 0, N = 0, X = 0; const c = [], u = [];
+      for (let d = 1; d <= days; d++) {
+        I += C.poisson(o.iRate, rnd); N += C.poisson(o.nRate, rnd);
+        if (d >= o.from && d <= o.to) { const x = C.poisson(o.extra, rnd); X += x; }
+        c.push(I / (N + o.lambda)); u.push(I / (N + X + o.lambda));
+      }
+      clean.push(c); unattr.push(u); finC.push(c[days - 1]); finU.push(u[days - 1]); injected += X;
+    }
+    const med = runs => Array.from({ length: days }, (_, d) => [d + 1, C.quantile(runs.map(r => r[d]), 0.5)]);
+    const below = a => a.filter(x => x < o.K).length / a.length, meanInj = injected / o.runs;
+    const pClean = below(finC), pUn = below(finU), cost = meanInj * o.cost;
+    return { medClean: med(clean), medUn: med(unattr), pClean, pUn, pAttr: pClean, meanInjected: meanInj, cost, profitUnattr: pUn * o.notional - cost, profitAttr: pClean * o.notional - cost, finC, finU };
+  };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = C; else root.Core = C;
 })(typeof window !== 'undefined' ? window : globalThis);

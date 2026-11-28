@@ -95,7 +95,7 @@
 <section class="abstract">
   <h2>Abstract</h2>
   <p>Large language models already produce a great deal of intermediate text and metadata while they work. That material is stored in vendor-specific ways, if it is stored at all, so no one can reliably trace a harmful outcome back to the model state, the prompt, the policy and the human decisions that produced it. This paper proposes <strong>Log4AI</strong>: a vendor-neutral logging standard for AI systems, named after Log4j, the logging library that gave Java a common way to record and read events.</p>
-  <p>The proposal is an addendum to the responsibility framework in <em>Put Options on Loyalty</em>. The responsibility index, R = I / N, needs observable intention and negligence. Log4AI supplies the evidence that makes both measurable. We also address who is accountable when an AI system contributes to harm. Making the vendor 100% responsible by default is the wrong rule. The better answer is to distribute accountability across a RACI matrix, using the logs to assign shares. Finally, we define <em>managerial influence</em>, the condition under which a parametric responsibility index can safely be traded.</p>
+  <p>The proposal is an addendum to the responsibility framework in <em>Put Options on Loyalty</em>. The responsibility index, R = I / N, needs observable intention and negligence. Log4AI supplies the evidence that makes both measurable. We also address who is accountable when an AI system contributes to harm. Making the vendor 100% responsible by default is the wrong rule. The better answer is to distribute accountability across a RACI matrix, using the logs to assign shares. Finally, we define <em>managerial influence</em>, the condition under which a parametric responsibility index can safely be traded, describe the futures contract that locks in a distribution of responsibility across entities, and say plainly how that market could be rigged by deploying agents to manufacture negligence.</p>
   <p>A foreword records where MIND came from. In 2022 the author outlined a municipal information new deal built on two ideas, hospitality toward strangers (xenia) and the owner–manager dichotomy, and the foreword shows how those 2022 concepts map onto Log4AI.</p>
   <p>The paper honors Paul Richards, a veteran of product lifecycle management (PLM), who is passing on this signal on his birthday.</p>
 </section>
@@ -209,6 +209,7 @@
   <tr><td>State</td><td>declared or estimated state (S₁, S₂, S₃), transition events, confidence</td></tr>
   <tr><td>Correction</td><td>course-correction action taken, the policy objective that triggered it, and the resulting state</td></tr>
   <tr><td>Humans</td><td>human-in-the-loop identifier, RACI role, decision (approve, override, escalate)</td></tr>
+  <tr><td>Origin (v1.1)</td><td>origin.initiator and origin.attested: who or what started the event, and whether an independent party verified it</td></tr>
   <tr><td>Outcome</td><td>link to any damages report, with causation and duty references added later</td></tr>
 </table>
 <div class="eq" style="text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:.85rem">
@@ -255,6 +256,25 @@
   The three tests are the author's first answer to the question of how managerial influence should be defined. Whether they are sufficient, and where the line falls for partial influence, needs review by actuaries and securities lawyers.
 </div>
 
+<h3>7.1 Locking in the distribution: responsibility futures</h3>
+<p>The tests above say when an index may be traded. This section says what is traded. A <strong>responsibility future</strong> is a contract on the <em>distribution</em> of R across a defined set of entities, measured from Log4AI records at a settlement date. The entities are the agents, deployments, teams or departments that the buyer cares about. A municipality might contract that at least 65% of the AI agents in its permitting, dispatch and billing systems hold R at or above a stated minimum after one year.</p>
+<ul>
+  <li><strong>Why a distribution.</strong> The ideal R depends on the role. A ship needs a few stargazers and a captain with many oarsmen, and a high-containment laboratory needs nearly everyone intentional. So the contract fixes the mix of entities and the minimum for each, not one number to maximize.</li>
+  <li><strong>Who is on each side.</strong> Municipalities and deployers want assurance or compensation. Insurers, reinsurers and captives take the risk and price it. Investors provide depth. As in parametric insurance, more capital in the market lowers the threshold at which a payout becomes economic.</li>
+  <li><strong>Settlement.</strong> The payout is computed from the hash-chained, independently anchored log, with no adjuster. This is why the three tests in §7 come first: a contract that an adjuster or the operator can steer is not a futures contract.</li>
+  <li><strong>What is locked in.</strong> The responsibility index stops being a description and becomes a priced commitment. Entities with a record of duties and no damages are cheap to cover. Untested entities and entities with breaches are expensive, which is the signal the market exists to produce.</li>
+</ul>
+<h3>7.2 The quiet part: manufactured negligence</h3>
+<p>A market on responsibility creates a reason to move the price. Protest can be funded, and so can software. Bots and agents can be deployed on social platforms, in public comment channels and into other agents' inputs to produce negligent conversations, to seed divisive narratives and symbols, or to provoke an agent into the degraded state S₃. Platforms have published reports on coordinated inauthentic behavior in general. This paper does not depend on any specific case. It depends on the incentive, which is simple: the holder of a short position profits when an index falls.</p>
+<p>Agents are about to be integrated into municipal infrastructure, so three exposures follow.</p>
+<ol>
+  <li><strong>Counterparty manipulation.</strong> A trader can inject breaches into a target and collect. That is managerial influence in its plainest form. A market that fails the first test of §7 at the level of its participants is not safe, however clean its log.</li>
+  <li><strong>Civic exposure.</strong> Agents that talk to the public at scale can degrade the conversation itself. The earlier white paper argued that influence with known side effects is an exposure of the nervous system. Manufactured negligence is the deliberate version.</li>
+  <li><strong>Misattribution.</strong> Without provenance, injected events land on the victim. The target's N rises, its R falls, and the attacker is paid.</li>
+</ol>
+<p>Log4AI addresses the third exposure directly. Version 1.1 adds <code>origin.initiator</code> and <code>origin.attested</code> to each record: who or what started the event, and whether an independent party verified that. An event that an outsider caused is charged to the initiator, not to the target. Events whose initiator cannot be established should not settle a contract. The model in tab 7 of the companion site shows the effect with placeholder numbers: a small injected burst pulls a well-governed target below its minimum when events are charged to it, and costs the attacker money when they are charged to the initiator.</p>
+<p>Further controls belong in the market design: disclosure and limits on positions held by parties able to influence an entity, waiting periods before settlement, and surveillance for injection that correlates with trading. Open question: how much of this is a matter for securities regulators and how much for the standard itself.</p>
+
 <h2 id="s8"><span class="n">8</span>Accountability without blanket liability</h2>
 <p>One proposal in circulation holds that when an AI system causes damages, the vendor should be presumed to have intended them, which assigns 100% intent to the company. This paper does not adopt it, for three reasons.</p>
 <ol>
@@ -297,6 +317,7 @@
   <li><strong>Compute R(t) for a deployment.</strong> Test whether the index separates well-governed from poorly governed deployments.</li>
   <li><strong>Test the managerial-influence tests.</strong> Apply the three tests to several real or proposed parametric structures.</li>
   <li><strong>Verify vendor storage practices.</strong> Replace the general-practice assumptions in §3 with documented facts from vendor disclosures.</li>
+  <li><strong>Price a responsibility future and stress-test it.</strong> Simulate a contract on the distribution of R across a portfolio, then simulate injected negligence with and without provenance (§7.1, §7.2).</li>
 </ol>
 <h3>Notes</h3>
 <ol class="refs">

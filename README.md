@@ -4,7 +4,7 @@ Source: https://github.com/jeffy893/ai.riskrunners.com
 
 This site moved from `mind.riskrunners.com` to `ai.riskrunners.com`.
 
-Interactive companion to the white paper *The Municipal Information New Deal (MIND)* (November 27, 2026), a signal from Paul Richards. It implements the six research steps from section 12 of the paper.
+Interactive companion to the white paper *The Municipal Information New Deal (MIND)* (November 27, 2026), a signal from Paul Richards. It implements the seven research steps from section 12 of the paper.
 
 ## Run it
 Open `index.html` in a browser. There is no build step, no server and no external library. Nothing is uploaded.
@@ -27,6 +27,7 @@ Open `index.html` in a browser. There is no build step, no server and no externa
 | 4 Compute R(t) | Compute R(t) for a deployment | Simulates three governance profiles and tests whether R(t) separates them against a policy target. |
 | 5 Influence tests | Test the managerial-influence tests | Three tests on a proposed index, plus a hash-chained log you can tamper with. |
 | 6 Verify vendors | Verify vendor storage practices | Blank form. An answer counts only with a source. |
+| 7 Futures | Price a responsibility future and stress-test it | Prices a contract on the distribution of R across a portfolio of entities, gated by the influence tests. Then simulates manufactured negligence (injected breach events) with and without `origin` provenance in the log. Paper §7.1 and §7.2. |
 
 ## Data and limits
 - All defaults are synthetic or placeholder. Step 3 accepts your own `trace,step,state,corrected` lines.
