@@ -38,6 +38,11 @@ console.log('manip pClean', mp.pClean, 'pUn', mp.pUn, 'inj', mp.meanInjected.toF
 assert(mp.pUn > mp.pClean && mp.profitUnattr > mp.profitAttr);
 const sw = C.simulateR({ seed: 1, runs: 50, days: 365, iRate: 1.5, nRate: 0.25, lambda: 5, sw: 180, i2: 3.5, n2: 0.03 });
 assert(C.quantile(sw.map(r => r[364]), 0.5) > C.quantile(sw.map(r => r[179]), 0.5));
+const mr = C.marketResponse({ seed: 4, n: 20, K: 25, X: 0.65, days: 365, lambda: 5, portfolios: 800, notional: 1e6, mix: [70, 20, 10], t0: 60, lag: 30, fixCost: 15000, i2: 3.5, n2: 0.03 });
+console.log('market response: premium before', Math.round(mr.before.premium), 'after', Math.round(mr.after.premium), 'cost', mr.cost, 'fix day', mr.fixDay, 'fixes', mr.fixes);
+assert(mr.after.premium < mr.before.premium && mr.fixes);
+const mr2 = C.marketResponse({ seed: 4, n: 20, K: 25, X: 0.65, days: 365, lambda: 5, portfolios: 800, notional: 1e6, mix: [70, 20, 10], t0: 60, lag: 30, fixCost: 150000, i2: 3.5, n2: 0.03 });
+assert(!mr2.fixes);
 console.log('step 7 ok');
 
 console.log('ok');

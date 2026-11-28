@@ -304,14 +304,24 @@
       chart({ series: [{ pts: thin(m.medClean, 200), color: COL.green, label: 'Target, with provenance (injected events charged to the attacker)' }, { pts: thin(m.medUn, 200), color: COL.red, label: 'Target, no provenance (injected events charged to the target)' }], hlines: [{ y: K, color: '#555', label: 'Minimum R' }], xlabel: 'Days', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: 'Median R(t) for one well-governed target. A burst of injected negligence between the two chosen days pulls the unprotected index below the minimum.' }) +
       `<div class="callout warn"><b>The quiet part</b>Whoever holds a short position on a responsibility index profits when the index falls. If events can be injected into the target without being traced to their source, the market pays people to manufacture negligence. Log4AI's <code>origin</code> fields close this gap: each event names its initiator and whether that initiator was verified. Unattributable events should not settle contracts.</div>`;
   }
+  function drawResponse() {
+    const days = Math.round(num('f7d')), mix = [num('f7a'), num('f7b'), num('f7c')];
+    const r = C.marketResponse({ seed: 7, n: Math.round(num("f7n")), K: num("f7k"), X: num("f7x") / 100, days, lambda: num("f7l"), portfolios: 1500, notional: num('f7not'), mix, t0: num('r7t0'), lag: num('r7lag'), fixCost: num('r7cost'), i2: num('r7i'), n2: num('r7n') });
+    const reach = r.after.pFail < r.before.pFail;
+    $('o8c').innerHTML = cards([['Premium with weak entities', money(r.before.premium), `chance of payout ${pct(r.before.pFail)}`, 'bad'], ['Premium after fixing', money(r.after.premium), `chance of payout ${pct(r.after.pFail)}`, 'good'], ['Premium saved', money(r.savings), `${r.nPoor} poor entities`], ['Cost to fix', money(r.cost), `${r.nPoor} × ${money(num('r7cost'))}`], ['Deployer\'s decision', r.fixes ? 'Fix' : 'Do not fix', r.fixes ? `fix lands on day ${r.fixDay}` : 'saving is less than the cost', r.fixes ? 'good' : 'bad']]) +
+      chart({ series: [{ pts: thin(r.medPoor, 200), color: COL2.poor, label: 'Poorly governed, no response' }, { pts: thin(r.medFixed, 200), color: '#6a3d9a', label: 'Fixed in response to the market' }], hlines: [{ y: num('f7k'), color: '#8a1c2b', label: 'Minimum R' }], xlabel: 'Days', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: `Median R(t) for one poorly governed entity. The market takes hold on day ${num('r7t0')}, and the fix lands ${num('r7lag')} days later.` }) +
+      `<div class="callout ${r.fixes ? 'ok' : 'warn'}"><b>${r.fixes ? 'The price did the work' : 'The price was too low to matter'}</b>${r.fixes ? `Fixing costs ${money(r.cost)} and saves ${money(r.savings)} in premium, so a deployer acting in its own interest fixes. The ${reach ? 'chance of payout falls from ' + pct(r.before.pFail) + ' to ' + pct(r.after.pFail) : 'contract is repriced'}.` : 'When the fix costs more than the premium it saves, the market does not change behavior. Raise the contract size or lower the fix cost to see where the decision flips.'}</div>` +
+      `<div class="callout warn"><b>Caution</b>A premium rewards whatever the index measures. A deployer could cut its recorded breaches by hiding them instead of preventing them. That is managerial influence over the measurement (test 2), which is why the log must be tamper-evident and independently anchored.</div>`;
+  }
   renderers.t8 = function () {
     if (!$('f7src').dataset.built) {
       $('f7src').dataset.built = 1;
       $('f7src').innerHTML = Object.entries(C.PRESETS).map(([k, v]) => `<option value="${k}"${k === 'anchored' ? ' selected' : ''}>${v.label}</option>`).join('');
-      ['f7src', 'f7n', 'f7k', 'f7x', 'f7not', 'f7a', 'f7b', 'f7c', 'f7d', 'f7l'].forEach(id => $(id).addEventListener('input', debounce(() => { drawFutures(); drawManip(); }, 300)));
+      ['f7src', 'f7n', 'f7k', 'f7x', 'f7not', 'f7a', 'f7b', 'f7c', 'f7d', 'f7l'].forEach(id => $(id).addEventListener('input', debounce(() => { drawFutures(); drawManip(); drawResponse(); }, 300)));
+      ['r7t0', 'r7lag', 'r7cost', 'r7i', 'r7n'].forEach(id => $(id).addEventListener('input', debounce(drawResponse, 300)));
       ['m7x', 'm7a', 'm7b', 'm7c'].forEach(id => $(id).addEventListener('input', debounce(drawManip, 300)));
     }
-    drawFutures(); drawManip();
+    drawFutures(); drawManip(); drawResponse();
   };
   ['p3run', 'p3n', 'p3k', 'p3q', 'p3seed'].forEach(id => { const el = $(id); if (el) el.addEventListener(el.tagName === 'BUTTON' ? 'click' : 'input', debounce(() => renderers.t3(), 300)); });
   $('p3csv').addEventListener('input', debounce(() => renderers.t3(), 400));

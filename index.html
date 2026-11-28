@@ -143,7 +143,7 @@
     <label>Untested baseline λ<input id="p4l" type="number" value="5" step="1" min="0.1"></label>
     <label>How risky is the use? (picks a minimum R)<select id="p4tg"></select></label>
     <label>Minimum R for this use (editable)<input id="p4tv" type="number" value="5" step="1" min="0.5"></label>
-    <label>"Poor, then fixed": fix on day<input id="p4sw" type="number" value="180" step="10" min="1"></label>
+    <label>"Poor, then fixed": fix on day (in tab 7 the market sets this)<input id="p4sw" type="number" value="180" step="10" min="1"></label>
     <label>Duty events per day after the fix<input id="p4i2" type="number" value="3.5" step="0.1" min="0"></label>
     <label>Breaches per day after the fix<input id="p4n2" type="number" value="0.03" step="0.01" min="0"></label>
   </div>
@@ -172,7 +172,7 @@
 <section id="t8" class="tab">
   <h2>7 · Lock in responsibility futures, and stress-test them</h2>
   <p>A responsibility future locks in a <em>distribution</em>: for a defined set of entities (agents, deployments, departments), a share of them must reach a minimum R by the settlement date. Money in the market prices that commitment. Settlement is read from the Log4AI record, with no adjuster.</p>
-  <div class="callout plain"><b>In plain English</b>A city runs 20 AI agents. It buys protection that pays out if fewer than, say, 65% of them keep a good responsibility record for a year. An insurer prices that. The record comes straight from the tamper-evident log. The second half of this tab shows how someone could rig the market, and what stops them.</div>
+  <div class="callout plain"><b>In plain English</b>A city runs 20 AI agents. It buys protection that pays out if fewer than, say, 65% of them keep a good responsibility record for a year. An insurer prices that. The record comes straight from the tamper-evident log. Section B shows how someone could rig the market, and what stops them. Section C shows the reason to have a market at all: the price can make a deployer fix its weak entities.</div>
   <h3>A. The contract</h3>
   <div class="panel grid">
     <label>Log source (decides eligibility)<select id="f7src"></select></label>
@@ -196,6 +196,16 @@
     <label>Attacker cost per event ($)<input id="m7c" type="number" value="200" step="50" min="0"></label>
   </div>
   <div id="o8b"></div>
+  <h3>C. Does the market change behavior? The fix day as a response</h3>
+  <p>In tab 4 the "poor, then fixed" deployment improves on a day you typed in. Here the fix day is not typed in. A responsibility future takes hold on a given day and puts a price on the weakness. The deployer fixes its poorly governed entities only if the premium it saves is more than the cost of fixing them. The fix then happens after a response lag. The contract, entity mix and minimum come from section A.</p>
+  <div class="panel grid">
+    <label>Market takes hold on day<input id="r7t0" type="number" value="60" step="10" min="1"></label>
+    <label>Response lag (days)<input id="r7lag" type="number" value="30" step="5" min="0"></label>
+    <label>Cost to fix one entity ($)<input id="r7cost" type="number" value="15000" step="5000" min="0"></label>
+    <label>Duty events per day after the fix<input id="r7i" type="number" value="3.5" step="0.1" min="0"></label>
+    <label>Breaches per day after the fix<input id="r7n" type="number" value="0.03" step="0.01" min="0"></label>
+  </div>
+  <div id="o8c"></div>
   <div class="callout warn"><b>Limits</b>Everything here is synthetic. The costs, rates and prices are placeholders. The model makes no claim about any real campaign, platform or market. Platforms have published reports on coordinated inauthentic behavior in general, but the argument here does not depend on any specific case.</div>
 </section>
 <!-- 6 -->

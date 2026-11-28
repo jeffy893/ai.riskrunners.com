@@ -305,11 +305,11 @@
   C.futuresSim = function (o) {
     const rnd = C.rng(o.seed);
     const finals = o.profiles.map((p, i) => C.simulateR({ seed: o.seed + 11 * i, runs: 300, days: o.days, iRate: p.iRate, nRate: p.nRate, lambda: o.lambda, sw: p.sw, i2: p.i2, n2: p.n2 }).map(r => r[o.days - 1]));
-    const w = o.mix, tot = w.reduce((a, b) => a + b, 0) || 1, cum = [w[0] / tot, (w[0] + w[1]) / tot];
+    const w = o.mix, tot = w.reduce((a, b) => a + b, 0) || 1; let acc = 0; const cum = w.map(x => (acc += x / tot));
     const hist = new Array(o.n + 1).fill(0); let fail = 0, sum = 0;
     for (let m = 0; m < o.portfolios; m++) {
       let ok = 0;
-      for (let e = 0; e < o.n; e++) { const u = rnd(), k = u < cum[0] ? 0 : u < cum[1] ? 1 : 2, a = finals[k]; if (a[Math.floor(rnd() * a.length)] >= o.K) ok++; }
+      for (let e = 0; e < o.n; e++) { const u = rnd(); let k = cum.findIndex(x => u < x); if (k < 0) k = cum.length - 1; const a = finals[k]; if (a[Math.floor(rnd() * a.length)] >= o.K) ok++; }
       hist[ok]++; sum += ok / o.n; if (ok / o.n < o.X) fail++;
     }
     const pFail = fail / o.portfolios;
@@ -331,6 +331,21 @@
     const below = a => a.filter(x => x < o.K).length / a.length, meanInj = injected / o.runs;
     const pClean = below(finC), pUn = below(finU), cost = meanInj * o.cost;
     return { medClean: med(clean), medUn: med(unattr), pClean, pUn, pAttr: pClean, meanInjected: meanInj, cost, profitUnattr: pUn * o.notional - cost, profitAttr: pClean * o.notional - cost, finC, finU };
+  };
+
+  /* Does the market change behavior? A deployer holds the poorly governed entities. A responsibility future prices that weakness.
+     The deployer fixes them if the premium saved is more than the cost of fixing. The fix day is then a response to the market. */
+  C.marketResponse = function (o) {
+    const poor = { iRate: 1.5, nRate: 0.25 }, good = { iRate: 3, nRate: 0.02 }, none = { iRate: 0, nRate: 0 };
+    const fixDay = o.t0 + o.lag, fixed = { iRate: 1.5, nRate: 0.25, sw: fixDay, i2: o.i2, n2: o.n2 };
+    const base = { seed: o.seed, n: o.n, K: o.K, X: o.X, days: o.days, lambda: o.lambda, portfolios: o.portfolios, notional: o.notional, profiles: [good, poor, none, fixed] };
+    const before = C.futuresSim(Object.assign({}, base, { mix: [o.mix[0], o.mix[1], o.mix[2], 0] }));
+    const after = C.futuresSim(Object.assign({}, base, { mix: [o.mix[0], 0, o.mix[2], o.mix[1]] }));
+    const tot = o.mix[0] + o.mix[1] + o.mix[2] || 1, nPoor = Math.round(o.n * o.mix[1] / tot);
+    const savings = before.premium - after.premium, cost = nPoor * o.fixCost;
+    const sim = (p) => C.simulateR({ seed: o.seed + 5, runs: 200, days: o.days, iRate: p.iRate, nRate: p.nRate, lambda: o.lambda, sw: p.sw, i2: p.i2, n2: p.n2 });
+    const medPoor = C.bandR(sim(poor), [0.5])[0], medFixed = C.bandR(sim(fixed), [0.5])[0];
+    return { before, after, savings, cost, nPoor, fixDay, fixes: savings > cost, medPoor, medFixed };
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = C; else root.Core = C;
