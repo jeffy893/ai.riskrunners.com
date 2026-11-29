@@ -21,6 +21,7 @@
     const series = o.series || [], bands = o.bands || [];
     // legend laid out in rows above the plot area
     const legend = [...series, ...bands].filter(s => s.label), lay = []; let lx = m.l, lrow = 0;
+    const maxC = Math.max(8, Math.floor((W - m.l - m.r - 42) / 6.1)); legend.forEach(s => { if (s.label.length > maxC) s.label = s.label.slice(0, maxC - 1) + '…'; });
     legend.forEach(s => { const w = 42 + s.label.length * 6.1; if (lx + w > W - m.r && lx > m.l) { lx = m.l; lrow++; } lay.push([s, lx, lrow]); lx += w + 10; });
     if (legend.length) m.t = 16 + (lrow + 1) * 17;
     const pts = []; series.forEach(s => pts.push(...s.pts)); bands.forEach(b => { pts.push(...b.upper, ...b.lower); });
@@ -301,7 +302,7 @@
     const m = C.manipulate({ seed: 9, runs: 150, days: Math.round(num('f7d')), iRate: 3, nRate: 0.02, lambda: num('f7l'), extra: num('m7x'), from: num('m7a'), to: num('m7b'), K, cost: num('m7c'), notional });
     const days = Math.round(num('f7d'));
     $('o8b').innerHTML = cards([['Injected events', f(m.meanInjected, 0), 'fake or induced breaches (average)'], ['Cost to the attacker', money(m.cost), `at ${money(num('m7c'))} per event`], ['Target falls below the minimum', pct(m.pUn), `without provenance (clean: ${pct(m.pClean)})`, m.pUn > 0.5 ? 'bad' : ''], ['Attacker profit, no provenance', money(m.profitUnattr), `short position, ${money(notional)} payout`, m.profitUnattr > 0 ? 'bad' : ''], ['Attacker profit, with provenance', money(m.profitAttr), 'events land on the initiator', m.profitAttr > 0 ? 'bad' : 'good']]) +
-      chart({ series: [{ pts: thin(m.medClean, 200), color: COL.green, label: 'Target, with provenance (injected events charged to the attacker)' }, { pts: thin(m.medUn, 200), color: COL.red, label: 'Target, no provenance (injected events charged to the target)' }], hlines: [{ y: K, color: '#555', label: 'Minimum R' }], xlabel: 'Days', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: 'Median R(t) for one well-governed target. A burst of injected negligence between the two chosen days pulls the unprotected index below the minimum.' }) +
+      chart({ series: [{ pts: thin(m.medClean, 200), color: COL.green, label: 'With provenance' }, { pts: thin(m.medUn, 200), color: COL.red, label: 'No provenance' }], hlines: [{ y: K, color: '#555', label: 'Minimum R' }], xlabel: 'Days', ylabel: 'R(t)', xmin: 1, xmax: days, ymin: 0, cap: 'Median R(t) for one well-governed target. Green: injected events are charged to the attacker. Red: no provenance, so they are charged to the target. A burst between the two chosen days pulls the unprotected index below the minimum.' }) +
       `<div class="callout warn"><b>The quiet part</b>Whoever holds a short position on a responsibility index profits when the index falls. If events can be injected into the target without being traced to their source, the market pays people to manufacture negligence. Log4AI's <code>origin</code> fields close this gap: each event names its initiator and whether that initiator was verified. Unattributable events should not settle contracts.</div>`;
   }
   function drawResponse() {
